@@ -1,0 +1,169 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weatherly | Weather Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="default-theme">
+
+    <div class="app-wrapper">
+
+        <header class="topbar">
+            <div class="brand">
+                <div class="brand-icon">☁</div>
+                <div>
+                    <h1>weatherly<span>.</span></h1>
+                    <p>YOUR WEATHER SPACE</p>
+                </div>
+            </div>
+            <div class="live-indicator">
+                <span class="live-dot"></span>
+                LIVE WEATHER
+            </div>
+        </header>
+
+        <main>
+            <section class="welcome-section">
+                <div>
+                    <p class="eyebrow">YOUR PERSONAL WEATHER DASHBOARD</p>
+                    <h2>Weather at a glance.</h2>
+                    <p class="welcome-text">Stay ahead of the weather, wherever life takes you.</p>
+                </div>
+            </section>
+
+            <section class="search-panel">
+                <div class="search-box">
+                    <span class="search-icon">⌕</span>
+                    <input type="text" id="cityInput" placeholder="Search for a city..." autocomplete="off">
+                    <button id="searchBtn">Search</button>
+                </div>
+                <button id="locationBtn" class="location-btn">
+                    <span>◎</span> Use My Location
+                </button>
+            </section>
+
+            <p id="message" role="status" aria-live="polite"></p>
+
+            <section class="weather-card" id="weatherResult" hidden>
+                <div class="weather-main">
+                    <div class="weather-info">
+                        <p class="card-label">CURRENT WEATHER</p>
+                        <h2 id="cityName">Your City</h2>
+                        <p id="weatherDescription">Clear Sky</p>
+
+                        <div class="temperature">
+                            <span id="temperature">--</span><span class="degree">°</span>
+                            <span class="unit">C</span>
+                        </div>
+
+                        <p class="weather-time" id="weatherTime"></p>
+                    </div>
+
+                    <div class="weather-visual">
+                        <div class="weather-orb">
+                            <span id="weatherIcon">☀️</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="weather-details">
+                    <div class="detail-card">
+                        <div class="detail-icon">💧</div>
+                        <div>
+                            <p>Humidity</p>
+                            <h3 id="humidity">--</h3>
+                        </div>
+                    </div>
+
+                    <div class="detail-card">
+                        <div class="detail-icon">🌬️</div>
+                        <div>
+                            <p>Wind Speed</p>
+                            <h3 id="windSpeed">--</h3>
+                        </div>
+                    </div>
+
+                    <div class="detail-card">
+                        <div class="detail-icon">🌡️</div>
+                        <div>
+                            <p>Feels Like</p>
+                            <h3 id="feelsLike">--</h3>
+                        </div>
+                    </div>
+
+                    <div class="detail-card">
+                        <div class="detail-icon">☀️</div>
+                        <div>
+                            <p>UV Index</p>
+                            <h3 id="uvIndex">--</h3>
+                        </div>
+                    </div>
+
+                    <div class="detail-card">
+                        <div class="detail-icon">👁️</div>
+                        <div>
+                            <p>Visibility</p>
+                            <h3 id="visibility">--</h3>
+                        </div>
+                    </div>
+
+                    <div class="detail-card">
+                        <div class="detail-icon">📊</div>
+                        <div>
+                            <p>Air Pressure</p>
+                            <h3 id="pressure">--</h3>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="hourly-section" id="hourlySection" hidden>
+                <div class="hourly-heading">
+                    <p>THE NEXT 12 HOURS</p>
+                    <h2>Hourly Forecast</h2>
+                </div>
+                <div class="hourly-container" id="hourlyContainer"></div>
+            </section>
+
+            <section class="forecast-section" id="forecastSection" hidden>
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">PLAN AHEAD</p>
+                        <h2>5-Day Forecast</h2>
+                    </div>
+                    <span class="section-note">UPCOMING DAYS</span>
+                </div>
+                <div class="forecast-container" id="forecastContainer"></div>
+            </section>
+
+            <section class="history-section">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">QUICK ACCESS</p>
+                        <h2>Recent Searches</h2>
+                    </div>
+                    <button id="clearHistoryBtn" class="clear-history-btn">Clear all</button>
+                </div>
+                <div class="history-container" id="historyContainer">
+                    <p class="empty-history">Your recent searches will appear here.</p>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <div class="footer-brand">weatherly<span>.</span></div>
+            <p>Made for the love of weather.</p>
+            <p class="footer-credit">Weather data provided by Open-Meteo</p>
+        </footer>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
